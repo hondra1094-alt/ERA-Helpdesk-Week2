@@ -22,4 +22,30 @@ async function startServer() {
     });
 }
 
+// get / departments
+app.get("/departments", (req, res) => {
+    const sql = "SELECT * FROM departments";
+    db.query(sql, (error, results) => {
+        if(error){
+            console.error("Error Getting Departments: ", error);
+            return res.status(500).json({
+                error: "Failed to Get Departments"
+            })
+        }
+        res.json(results);
+    });
+});
+
+// get / users - returns all users (password excluded)
+app.get("/users", (req, res) => {
+    const sql = "SELECT id, first_name, last_name, email, role, department_id FROM users";
+    db.query(sql, (error, results) => {
+        if(error){
+            console.error("Error Getting Users:", error);
+            return res.status(500).json({error: "Failed to Get Users"});
+        }
+       res.json(results); 
+    });
+});
+
 startServer();
